@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WorkDirect – CSCI426 Project Phase 1 Report</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #11101a; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #6d4aff; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; color: #4726c4; break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  section { break-before: page; }
+  .eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; color: #6d4aff; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid #d9d6ea; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+  th { background: #f2f0fc; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f0fc; padding: 0 1mm; border-radius: 1mm; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.3pt; line-height: 1.4; background: #11101a; color: #e8e6f5;
+        padding: 3.5mm 4mm; border-radius: 2.5mm; white-space: pre-wrap; break-inside: avoid; margin: 2mm 0 4mm; }
+  pre .c { color: #8f8ab0; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  .shot { margin: 2mm 0 5mm; break-inside: avoid; }
+  .shot img { width: 100%; border: 1px solid #d9d6ea; border-radius: 2mm; display: block; }
+  .shot figcaption { font-size: 8.5pt; color: #6b6880; margin-top: 1.5mm; text-align: center; }
+  .shots-row { display: flex; gap: 5mm; align-items: flex-start; }
+  .shots-row .shot { flex: 1; }
+  .diagram { width: 100%; margin: 2mm 0 5mm; }
+
+  /* Title page */
+  .cover { height: 296mm; background: #11101a; color: #fff; padding: 50mm 22mm; position: relative; overflow: hidden;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover .c1 { position: absolute; width: 150mm; height: 150mm; border-radius: 50%; background: #2d2b48; top: -50mm; right: -55mm; }
+  .cover .c2 { position: absolute; width: 95mm; height: 95mm; border-radius: 50%; background: #12332f; bottom: -25mm; right: -15mm; }
+  .cover .logo { display: flex; align-items: center; gap: 4mm; font-weight: 700; letter-spacing: .05em; position: relative; }
+  .cover .logo span { width: 13mm; height: 13mm; border-radius: 50%; background: #6d4aff; display: grid; place-items: center; font-size: 15pt; }
+  .cover h1 { font-size: 46pt; margin: 28mm 0 3mm; position: relative; }
+  .cover .sub { font-size: 16pt; color: #9b85ff; position: relative; }
+  .cover .course { font-style: italic; color: #a8a4c4; margin-top: 8mm; position: relative; }
+  .cover .meta { position: absolute; bottom: 40mm; left: 22mm; color: #a8a4c4; font-size: 11pt; line-height: 1.9; }
+  .cover .meta b { color: #fff; }
+  .cover .meta a { color: #9b85ff; }
+  .callout { background: #f2f0fc; border-left: 4px solid #6d4aff; padding: 3mm 4mm; border-radius: 1.5mm; margin: 3mm 0 4mm; }
+</style>
+</head>
+<body>
+
+<!-- ========== TITLE PAGE ========== -->
+<div class="cover">
+  <div class="c1"></div><div class="c2"></div>
+  <div class="logo"><span>W</span> WORKDIRECT</div>
+  <h1>WorkDirect</h1>
+  <div class="sub">A Job Marketplace for the MENA Region</div>
+  <div class="course">CSCI426 Advanced Web Programming &nbsp;|&nbsp; Project Phase 1 Report &nbsp;|&nbsp; Fall 2026</div>
+  <div class="meta">
+    Prepared by: <b>Yousuf Younes (12332819)</b><br>
+    Instructor: <b>Dr. Samira Klaylat</b><br>
+    Live website: <a href="{{SITE_URL}}">{{SITE_URL}}</a><br>
+    GitHub: <a href="{{GITHUB_URL}}">{{GITHUB_URL}}</a>
+  </div>
+</div>
+
+<!-- ========== ABSTRACT ========== -->
+<section>
+  <p class="eyebrow">1</p>
+  <h2>Abstract</h2>
+  <p>
+    Finding a job, or the right person for a job, in the MENA region is slow, scattered and hard to trust. Listings are spread
+    across social media posts and WhatsApp groups, many are fake or already filled, and the application process relies on long
+    forms and email chains.
+  </p>
+  <p>
+    <b>WorkDirect</b> is a web platform that brings job listings into one place. Employers post jobs, and job seekers
+    search, filter, apply in one click and contact the employer directly on WhatsApp or by email. Verified employers carry a
+    badge so seekers know a listing is real.
+  </p>
+  <p>
+    This report covers <b>Phase 1</b>, the front end. It is a responsive single-page application built with <b>React</b>,
+    <b>React Router</b> and <b>Tailwind CSS</b>, with nine routes including the dynamic job page <code>/jobs/:id</code>. It
+    is version-controlled on GitHub and hosted for free on Cloudflare Pages. Data is held in sample files and the browser's
+    localStorage behind a single service layer, so Phase 2 can swap it for the planned Node.js, Express and PostgreSQL API
+    without changing any page.
+  </p>
+
+  <h3>Objectives met in Phase 1</h3>
+  <table>
+    <tr><th style="width:38%">Requirement</th><th>How WorkDirect meets it</th></tr>
+    <tr><td>ReactJS front end with Bootstrap or Tailwind</td><td>React 19 + Vite, styled with Tailwind CSS 4</td></tr>
+    <tr><td>At least 5 pages: Home, About, Services/Features, Contact, one dynamic</td><td>9 routes: Home, About, Features, Contact, Find Jobs, <b>Job Detail (dynamic, <code>/jobs/:id</code>)</b>, Post a Job, My Jobs, 404</td></tr>
+    <tr><td>Responsive design (desktop and mobile)</td><td>Mobile-first Tailwind layouts, collapsible mobile menu and filter panel (see section 2.6)</td></tr>
+    <tr><td>Hosted on a free platform</td><td>Cloudflare Pages (free plan): <a href="{{SITE_URL}}">{{SITE_URL}}</a></td></tr>
+    <tr><td>Version control with Git and GitHub</td><td><a href="{{GITHUB_URL}}">{{GITHUB_URL}}</a>, auto-deployed on each push</td></tr>
+  </table>
+</section>
+
+<!-- ========== SYSTEM DESIGN ========== -->
+<section>
+  <p class="eyebrow">2</p>
+  <h2>System Design</h2>
+
+  <h3>2.1 Architecture</h3>
+  <p>
+    WorkDirect is a client-side single-page application (SPA). The browser loads the app once, and React Router swaps pages
+    without reloading. Pages never touch data directly. They call <code>jobService.js</code>, which today reads sample data
+    and localStorage and in Phase 2 will call the Express REST API.
+  </p>
+  <svg class="diagram" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4aff"/></marker></defs>
+    <rect x="10" y="20" width="430" height="215" rx="12" fill="#f2f0fc" stroke="#6d4aff"/>
+    <text x="25" y="42" font-weight="700" fill="#4726c4">Browser: React SPA (Phase 1)</text>
+    <rect x="30" y="58" width="120" height="44" rx="8" fill="#fff" stroke="#b9b0f0"/><text x="90" y="85" text-anchor="middle">React Router</text>
+    <rect x="170" y="58" width="120" height="44" rx="8" fill="#fff" stroke="#b9b0f0"/><text x="230" y="78" text-anchor="middle">Pages (9)</text><text x="230" y="94" text-anchor="middle" font-size="10" fill="#6b6880">Home, Jobs, Detail…</text>
+    <rect x="310" y="58" width="115" height="44" rx="8" fill="#fff" stroke="#b9b0f0"/><text x="367" y="78" text-anchor="middle">Components</text><text x="367" y="94" text-anchor="middle" font-size="10" fill="#6b6880">Navbar, JobCard…</text>
+    <rect x="170" y="128" width="120" height="44" rx="8" fill="#6d4aff"/><text x="230" y="148" text-anchor="middle" fill="#fff" font-weight="700">jobService.js</text><text x="230" y="163" text-anchor="middle" fill="#e5e0fb" font-size="10">data access layer</text>
+    <rect x="40" y="185" width="150" height="38" rx="8" fill="#fff" stroke="#b9b0f0"/><text x="115" y="208" text-anchor="middle">Sample data (jobs.js)</text>
+    <rect x="260" y="185" width="165" height="38" rx="8" fill="#fff" stroke="#b9b0f0"/><text x="342" y="203" text-anchor="middle">localStorage</text><text x="342" y="217" text-anchor="middle" font-size="10" fill="#6b6880">saved, applied, posted</text>
+    <line x1="150" y1="80" x2="168" y2="80" stroke="#6d4aff" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="230" y1="102" x2="230" y2="126" stroke="#6d4aff" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="210" y1="172" x2="150" y2="184" stroke="#6d4aff" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="255" y1="172" x2="300" y2="184" stroke="#6d4aff" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="490" y="20" width="200" height="215" rx="12" fill="#fff" stroke="#b9b0f0" stroke-dasharray="6 4"/>
+    <text x="505" y="42" font-weight="700" fill="#6b6880">Phase 2 (planned)</text>
+    <rect x="510" y="62" width="160" height="44" rx="8" fill="#e9fbf6" stroke="#00b894"/><text x="590" y="82" text-anchor="middle">Express REST API</text><text x="590" y="97" text-anchor="middle" font-size="10" fill="#6b6880">Node.js + JWT</text>
+    <rect x="510" y="150" width="160" height="44" rx="8" fill="#fff1eb" stroke="#ff6b35"/><text x="590" y="177" text-anchor="middle">PostgreSQL</text>
+    <line x1="590" y1="106" x2="590" y2="148" stroke="#6b6880" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="292" y1="150" x2="507" y2="90" stroke="#6b6880" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <text x="372" y="106" font-size="10" fill="#6b6880" transform="rotate(-16 372 106)">Axios (Phase 2)</text>
+  </svg>
+
+  <h3>2.2 Pages and routes</h3>
+  <table>
+    <tr><th style="width:22%">Route</th><th style="width:20%">Page</th><th>Purpose</th></tr>
+    <tr><td><code>/</code></td><td>Home</td><td>Hero search (keyword + city), live stats, category shortcuts, latest 6 jobs, how-it-works, employer call to action</td></tr>
+    <tr><td><code>/about</code></td><td>About</td><td>The problem, the project goals and the team</td></tr>
+    <tr><td><code>/features</code></td><td>Features (Services)</td><td>All platform features, each marked <i>Live</i> or <i>Phase 2</i>, plus benefits for seekers and employers</td></tr>
+    <tr><td><code>/jobs</code></td><td>Find Jobs</td><td>Search and filter by keyword, city, category, job type and minimum salary. Filters are stored in the URL query string.</td></tr>
+    <tr><td><code>/jobs/:id</code></td><td><b>Job Detail (dynamic)</b></td><td>Reads <code>:id</code> from the URL and renders that job: description, requirements, skills, salary, views/applicants, WhatsApp and email buttons, and a validated quick-apply form. Shows "Job not found" for unknown ids.</td></tr>
+    <tr><td><code>/post-job</code></td><td>Post a Job</td><td>Employer form with field validation. The new job is saved and the user is redirected to its own detail page.</td></tr>
+    <tr><td><code>/dashboard</code></td><td>My Jobs</td><td>Tabs for saved (bookmarked) jobs and an applications table with status</td></tr>
+    <tr><td><code>/contact</code></td><td>Contact</td><td>Validated contact form and contact details</td></tr>
+    <tr><td><code>*</code></td><td>404</td><td>Friendly page for unknown URLs</td></tr>
+  </table>
+
+  <h3>2.3 Component structure</h3>
+  <p>All routes share one <code>Layout</code> (navbar, page outlet, footer). Reusable components keep the pages small:</p>
+  <table>
+    <tr><th style="width:24%">Component</th><th>Responsibility</th></tr>
+    <tr><td><code>Layout</code></td><td>Navbar + <code>&lt;Outlet /&gt;</code> + Footer; scrolls to top on page change</td></tr>
+    <tr><td><code>Navbar</code></td><td>Active-link highlighting, saved-jobs badge, hamburger menu on mobile</td></tr>
+    <tr><td><code>JobCard</code></td><td>Summary card used on Home, Jobs and My Jobs. The whole card is clickable, with a separate save button.</td></tr>
+    <tr><td><code>FormField</code></td><td>Labelled input, select or textarea with an accessible error message (used by all 3 forms)</td></tr>
+    <tr><td><code>PageHeader</code>, <code>Spinner</code>, <code>SaveButton</code>, <code>VerifiedBadge</code>, <code>Logo</code></td><td>Small presentational pieces</td></tr>
+    <tr><td><code>useSavedJobs</code> (hook)</td><td>Bookmarks stored in localStorage and kept in sync across components through a custom browser event</td></tr>
+  </table>
+
+  <h3>2.4 Data model</h3>
+  <p>The sample data uses the same shape as the PostgreSQL tables planned for Phase 2:</p>
+  <table>
+    <tr><th style="width:20%">Entity</th><th>Fields</th><th style="width:26%">Phase 1 storage</th></tr>
+    <tr><td><b>Company</b></td><td>id, name, city, verified, about</td><td><code>src/data/jobs.js</code></td></tr>
+    <tr><td><b>Job</b></td><td>id, companyId → Company, title, category, city, type, salaryMin, salaryMax, postedAt, views, applicants, description, requirements[], skills[], whatsapp, email</td><td><code>jobs.js</code> + localStorage (posted jobs)</td></tr>
+    <tr><td><b>Application</b></td><td>id, jobId → Job, name, email, phone, status, appliedAt</td><td>localStorage</td></tr>
+    <tr><td><b>Saved job</b></td><td>list of job ids</td><td>localStorage</td></tr>
+  </table>
+
+  <h3>2.5 Main user flows</h3>
+  <ul>
+    <li><b>Job seeker:</b> Home search → Find Jobs (filter) → Job Detail → Quick apply or WhatsApp the employer → track it in My Jobs.</li>
+    <li><b>Employer:</b> Post a Job → fix any validation errors → job is published and opens on its own <code>/jobs/:id</code> page.</li>
+  </ul>
+
+  <h3>2.6 Screenshots and responsive design</h3>
+  <p>
+    Layouts are mobile-first. Grids go from 1 column on phones to 2–3 columns on desktop, the navbar collapses to a hamburger
+    menu below 768&nbsp;px, and the job filters fold into a toggle panel on small screens.
+  </p>
+  <figure class="shot"><img src="screenshots/home.png" alt="Home page on desktop"><figcaption>Figure 1. Home page (desktop)</figcaption></figure>
+  <figure class="shot"><img src="screenshots/mobile.png" alt="Home, Find Jobs and Job Detail on a phone"><figcaption>Figure 2. The same pages at phone width (390 px): hamburger menu, stacked layout, collapsible filters</figcaption></figure>
+  <figure class="shot"><img src="screenshots/jobs.png" alt="Find Jobs page filtered by category"><figcaption>Figure 3. Find Jobs filtered by category (<code>/jobs?category=software</code>)</figcaption></figure>
+  <figure class="shot"><img src="screenshots/detail.png" alt="Job detail page"><figcaption>Figure 4. Dynamic Job Detail page (<code>/jobs/1</code>) with WhatsApp contact and quick apply</figcaption></figure>
+  <figure class="shot"><img src="screenshots/postjob.png" alt="Post a Job form"><figcaption>Figure 5. Post a Job form</figcaption></figure>
+</section>
+
+<!-- ========== TECHNOLOGIES ========== -->
+<section>
+  <p class="eyebrow">3</p>
+  <h2>Technologies Used</h2>
+  <table>
+    <tr><th style="width:24%">Technology</th><th>Used for</th></tr>
+    <tr><td><b>React 19</b></td><td>Component-based UI with hooks (<code>useState</code>, <code>useEffect</code>, <code>useCallback</code>) and a custom hook</td></tr>
+    <tr><td><b>React Router 7</b></td><td>Client-side routing, nested layout route, dynamic segment <code>:id</code>, <code>useSearchParams</code> for filters, <code>useNavigate</code></td></tr>
+    <tr><td><b>Tailwind CSS 4</b></td><td>Utility-first, responsive styling with breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>). Brand colours and reusable classes (<code>btn-primary</code>, <code>card</code>, <code>input</code>) defined with <code>@theme</code> and <code>@utility</code>.</td></tr>
+    <tr><td><b>Vite 6</b></td><td>Dev server with hot reload and an optimised production build</td></tr>
+    <tr><td><b>Web Storage API</b></td><td>localStorage keeps saved jobs, applications and posted jobs between visits</td></tr>
+    <tr><td><b>WhatsApp click-to-chat</b></td><td><code>wa.me</code> links with a pre-filled message (free, no API key)</td></tr>
+    <tr><td><b>Git and GitHub</b></td><td>Version control and source hosting</td></tr>
+    <tr><td><b>Cloudflare Pages</b></td><td>Free hosting with automatic deploys from GitHub and a custom domain</td></tr>
+    <tr><td><b>VS Code</b></td><td>Code editor</td></tr>
+  </table>
+  <div class="callout">
+    <b>Planned for Phase 2 (all free):</b> Node.js + Express REST API, PostgreSQL (hosted on Neon or Supabase), JWT authentication
+    with role-based access, Axios for API calls, and file storage for CV uploads.
+  </div>
+
+  <h3>Project folder structure</h3>
+<pre>src/
+├── App.jsx              <span class="c">route table</span>
+├── main.jsx             <span class="c">entry point, wraps the app in BrowserRouter</span>
+├── index.css            <span class="c">Tailwind import, brand theme, reusable classes</span>
+├── components/          <span class="c">Layout, Navbar, Footer, JobCard, FormField, …</span>
+├── data/jobs.js         <span class="c">sample companies, jobs, cities, categories</span>
+├── hooks/useSavedJobs.js
+├── pages/               <span class="c">one file per route (9)</span>
+├── services/jobService.js  <span class="c">data access layer</span>
+└── utils/format.js      <span class="c">salary, dates, WhatsApp link helpers</span></pre>
+</section>
+
+<!-- ========== CODE SNIPPETS ========== -->
+<section>
+  <p class="eyebrow">4</p>
+  <h2>Code Snippets (Key Parts)</h2>
+
+  <h3>4.1 Routing, including the dynamic page (<code>App.jsx</code>)</h3>
+<pre>&lt;Routes&gt;
+  &lt;Route element={&lt;Layout /&gt;}&gt;          <span class="c">// shared navbar + footer</span>
+    &lt;Route index element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="about" element={&lt;About /&gt;} /&gt;
+    &lt;Route path="features" element={&lt;Features /&gt;} /&gt;
+    &lt;Route path="jobs" element={&lt;Jobs /&gt;} /&gt;
+    &lt;Route path="jobs/:id" element={&lt;JobDetail /&gt;} /&gt;   <span class="c">// dynamic page</span>
+    &lt;Route path="post-job" element={&lt;PostJob /&gt;} /&gt;
+    &lt;Route path="dashboard" element={&lt;Dashboard /&gt;} /&gt;
+    &lt;Route path="contact" element={&lt;Contact /&gt;} /&gt;
+    &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</pre>
+
+  <h3>4.2 Loading the job from the URL (<code>JobDetail.jsx</code>)</h3>
+<pre>const { id } = useParams();
+const [job, setJob] = useState(undefined);   <span class="c">// undefined = loading, null = not found</span>
+
+useEffect(() =&gt; {
+  setJob(undefined);
+  getJobById(id).then(setJob);
+}, [id]);                                     <span class="c">// re-runs when the URL changes</span>
+
+if (job === undefined) return &lt;Spinner label="Loading job…" /&gt;;
+if (job === null) return &lt;NotFoundMessage /&gt;;</pre>
+
+  <h3>4.3 Filters stored in the URL (<code>Jobs.jsx</code>)</h3>
+<pre>const [params, setParams] = useSearchParams();
+
+function updateFilter(key, value) {
+  const next = new URLSearchParams(params);
+  if (value) next.set(key, value);
+  else next.delete(key);
+  setParams(next, { replace: true });        <span class="c">// e.g. /jobs?city=Beirut&amp;type=Full-time</span>
+}
+
+useEffect(() =&gt; {
+  let cancelled = false;                      <span class="c">// ignore results from an older search</span>
+  getJobs(Object.fromEntries(new URLSearchParams(paramString)))
+    .then((result) =&gt; { if (!cancelled) setJobs(result); });
+  return () =&gt; { cancelled = true; };
+}, [paramString]);</pre>
+
+  <h3>4.4 Data access layer (<code>services/jobService.js</code>)</h3>
+<pre><span class="c">// Phase 1: sample data + localStorage. Phase 2: becomes GET /api/jobs.</span>
+export async function getJobs({ q = "", city = "", category = "", type = "", minSalary = 0 } = {}) {
+  await delay();                              <span class="c">// simulate network latency</span>
+  const query = q.trim().toLowerCase();
+  return allJobs()
+    .filter((job) =&gt; {
+      const text = `${job.title} ${job.company.name} ${job.skills.join(" ")}`.toLowerCase();
+      return (!query || text.includes(query)) &amp;&amp;
+             (!city || job.city === city) &amp;&amp;
+             (!category || job.category === category) &amp;&amp;
+             (!type || job.type === type) &amp;&amp;
+             job.salaryMax &gt;= Number(minSalary || 0);
+    })
+    .sort((a, b) =&gt; b.postedAt.localeCompare(a.postedAt));
+}</pre>
+
+  <h3>4.5 Custom hook shared across components (<code>useSavedJobs.js</code>)</h3>
+<pre>export default function useSavedJobs() {
+  const [saved, setSaved] = useState(read);
+
+  useEffect(() =&gt; {
+    const sync = () =&gt; setSaved(read());
+    window.addEventListener(EVENT, sync);     <span class="c">// same tab</span>
+    window.addEventListener("storage", sync); <span class="c">// other tabs</span>
+    return () =&gt; { window.removeEventListener(EVENT, sync); window.removeEventListener("storage", sync); };
+  }, []);
+
+  const toggle = useCallback((id) =&gt; {
+    const current = read();
+    const next = current.includes(id) ? current.filter((x) =&gt; x !== id) : [...current, id];
+    localStorage.setItem(KEY, JSON.stringify(next));
+    window.dispatchEvent(new Event(EVENT));   <span class="c">// navbar badge updates instantly</span>
+  }, []);
+
+  return { saved, toggle, isSaved: (id) =&gt; saved.includes(id) };
+}</pre>
+
+  <h3>4.6 Form validation (<code>PostJob.jsx</code>)</h3>
+<pre>function validate(f) {
+  const e = {};
+  if (f.title.trim().length &lt; 3) e.title = "Job title must be at least 3 characters.";
+  if (!f.city) e.city = "Choose a city.";
+  if (!(Number(f.salaryMax) &gt;= Number(f.salaryMin))) e.salaryMax = "Maximum must be at least the minimum.";
+  if (!/^\+?[\d\s-]{8,}$/.test(f.whatsapp)) e.whatsapp = "Enter a WhatsApp number with country code.";
+  if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = "Enter a valid email.";
+  return e;
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const found = validate(form);
+  setErrors(found);
+  if (Object.keys(found).length) return document.getElementById(Object.keys(found)[0])?.focus();
+  const job = await createJob(form);
+  navigate(`/jobs/${job.id}`);               <span class="c">// open the new job's dynamic page</span>
+}</pre>
+
+  <h3>4.7 Responsive navbar (<code>Navbar.jsx</code>)</h3>
+<pre>&lt;div className="hidden items-center gap-1 md:flex"&gt;     <span class="c">{/* desktop links */}</span>
+  {LINKS.map((l) =&gt; &lt;NavLink key={l.to} to={l.to} className={linkClass}&gt;{l.label}&lt;/NavLink&gt;)}
+&lt;/div&gt;
+&lt;button className="md:hidden" onClick={() =&gt; setOpen((o) =&gt; !o)} aria-expanded={open}&gt;
+  ☰                                                     <span class="c">{/* hamburger on mobile */}</span>
+&lt;/button&gt;</pre>
+</section>
+
+<!-- ========== HOSTING, SOURCE, CONTRIBUTION ========== -->
+<section>
+  <p class="eyebrow">5</p>
+  <h2>Hosting, Source Code and Contribution</h2>
+
+  <h3>5.1 Hosted website</h3>
+  <p>Live URL: <a href="{{SITE_URL}}"><b>{{SITE_URL}}</b></a></p>
+  <p>
+    The site is hosted on <b>Cloudflare Pages</b> (free plan). Cloudflare is connected to the GitHub repository, so every
+    push to the <code>main</code> branch runs <code>npm run build</code> and publishes the <code>dist/</code> folder.
+    Cloudflare Pages serves <code>index.html</code> for unknown paths, so React Router routes such as
+    <code>/jobs/3</code> load correctly when opened directly or refreshed.
+  </p>
+
+  <h3>5.2 Source code</h3>
+  <ul>
+    <li>GitHub repository: <a href="{{GITHUB_URL}}"><b>{{GITHUB_URL}}</b></a></li>
+    <li><code>src.zip</code> is attached to the submission.</li>
+    <li>Run locally with <code>npm install</code> then <code>npm run dev</code> (Node.js 20+).</li>
+  </ul>
+
+  <h3>5.3 Demo video</h3>
+  <p>A 10-minute video demonstrating the running website and explaining the code is attached to the submission.</p>
+
+  <h3>5.4 Group contribution statement</h3>
+  <p>This project was completed individually.</p>
+  <table>
+    <tr><th style="width:30%">Member</th><th>Contribution</th><th style="width:12%">Share</th></tr>
+    <tr><td>Yousuf Younes (12332819)</td><td>Project idea, UI/UX design, all React pages and components, routing, data layer, responsive styling, Git/GitHub, deployment, report and video</td><td>100%</td></tr>
+  </table>
+  <p style="margin-top:10mm">Signature: ______________________ &nbsp;&nbsp;&nbsp; Date: ______________</p>
+</section>
+
+</body>
+</html>
