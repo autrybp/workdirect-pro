@@ -4,5 +4,5 @@ dist
 .env
 .DS_Store
 src.zip
-.claude
 report/_render.html
+report/signature.jpg
