@@ -10,7 +10,7 @@ CSCI426 Advanced Web Programming, Project Phase 1 (front end), Fall 2026. Built 
 - **React Router 7** for page routing, including the dynamic job page `/jobs/:id`
 - **Tailwind CSS 4** for a responsive, mobile-first design
 - **localStorage** for saved jobs, applications and posted jobs (Phase 1 has no backend)
-- Hosted on **Cloudflare Pages**
+- Hosted on **Cloudflare Workers** (static assets, configured in `wrangler.jsonc`)
 
 Phase 2 adds Node.js + Express, PostgreSQL and JWT login. All data access already goes through `src/services/jobService.js`, so only that file needs to change to call the API.
 

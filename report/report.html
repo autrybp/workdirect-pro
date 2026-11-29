@@ -81,7 +81,7 @@
   <p>
     This report covers <b>Phase 1</b>, the front end. It is a responsive single-page application built with <b>React</b>,
     <b>React Router</b> and <b>Tailwind CSS</b>, with nine routes including the dynamic job page <code>/jobs/:id</code>. It
-    is version-controlled on GitHub and hosted for free on Cloudflare Pages. Data is held in sample files and the browser's
+    is version-controlled on GitHub and hosted for free on Cloudflare Workers. Data is held in sample files and the browser's
     localStorage behind a single service layer, so Phase 2 can swap it for the planned Node.js, Express and PostgreSQL API
     without changing any page.
   </p>
@@ -92,7 +92,7 @@
     <tr><td>ReactJS front end with Bootstrap or Tailwind</td><td>React 19 + Vite, styled with Tailwind CSS 4</td></tr>
     <tr><td>At least 5 pages: Home, About, Services/Features, Contact, one dynamic</td><td>9 routes: Home, About, Features, Contact, Find Jobs, <b>Job Detail (dynamic, <code>/jobs/:id</code>)</b>, Post a Job, My Jobs, 404</td></tr>
     <tr><td>Responsive design (desktop and mobile)</td><td>Mobile-first Tailwind layouts, collapsible mobile menu and filter panel (see section 2.6)</td></tr>
-    <tr><td>Hosted on a free platform</td><td>Cloudflare Pages (free plan): <a href="{{SITE_URL}}">{{SITE_URL}}</a></td></tr>
+    <tr><td>Hosted on a free platform</td><td>Cloudflare Workers (free plan): <a href="{{SITE_URL}}">{{SITE_URL}}</a></td></tr>
     <tr><td>Version control with Git and GitHub</td><td><a href="{{GITHUB_URL}}">{{GITHUB_URL}}</a>, auto-deployed on each push</td></tr>
   </table>
 </section>
@@ -198,7 +198,7 @@
     <tr><td><b>Web Storage API</b></td><td>localStorage keeps saved jobs, applications and posted jobs between visits</td></tr>
     <tr><td><b>WhatsApp click-to-chat</b></td><td><code>wa.me</code> links with a pre-filled message (free, no API key)</td></tr>
     <tr><td><b>Git and GitHub</b></td><td>Version control and source hosting</td></tr>
-    <tr><td><b>Cloudflare Pages</b></td><td>Free hosting with automatic deploys from GitHub and a custom domain</td></tr>
+    <tr><td><b>Cloudflare Workers</b></td><td>Free static hosting with automatic deploys from GitHub and a custom domain</td></tr>
     <tr><td><b>VS Code</b></td><td>Code editor</td></tr>
   </table>
   <div class="callout">
@@ -343,9 +343,10 @@ async function handleSubmit(e) {
   <h3>5.1 Hosted website</h3>
   <p>Live URL: <a href="{{SITE_URL}}"><b>{{SITE_URL}}</b></a></p>
   <p>
-    The site is hosted on <b>Cloudflare Pages</b> (free plan). Cloudflare is connected to the GitHub repository, so every
-    push to the <code>main</code> branch runs <code>npm run build</code> and publishes the <code>dist/</code> folder.
-    Cloudflare Pages serves <code>index.html</code> for unknown paths, so React Router routes such as
+    The site is hosted on <b>Cloudflare Workers</b> (free plan) as a static-assets Worker. Cloudflare is connected to the
+    GitHub repository, so every push to the <code>main</code> branch runs <code>npm run build</code> and deploys the
+    <code>dist/</code> folder. The <code>wrangler.jsonc</code> file sets <code>not_found_handling</code> to
+    <code>"single-page-application"</code>, so unknown paths return <code>index.html</code> and React Router routes such as
     <code>/jobs/3</code> load correctly when opened directly or refreshed.
   </p>
 
